@@ -5,11 +5,20 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\TasksController;
 
 Route::prefix('tasks')->group(function () {
-	Route::post('', [TasksController::class, 'create']);
-	Route::get('{id}', [TasksController::class, 'view']);
+	Route::post('/', [TasksController::class, 'create']);
+	Route::get('/{task}', [TasksController::class, 'view'])
+		->missing(function (Request $request) {
+			return response()->json(['errors' => ['task' => 'Not exists task']], 404);
+		});
 	Route::get('', [TasksController::class, 'tasks']);	
-	Route::put('{id}', [TasksController::class, 'update']);
-	Route::delete('{i}', [TasksController::class, 'destroy']);
+	Route::put('/{task}', [TasksController::class, 'update'])
+		->missing(function (Request $request) {
+			return response()->json(['errors' => ['task' => 'Not exists task']], 404);
+		});
+	Route::delete('/{task}', [TasksController::class, 'destroy'])
+		->missing(function (Request $request) {
+			return response()->json(['errors' => ['task' => 'Not exists task']], 404);
+		});
 });
 
 Route::fallback(function() {

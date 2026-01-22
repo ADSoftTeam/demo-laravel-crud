@@ -4,14 +4,14 @@ namespace App\Http\Requests\Api;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class UpdateTaskRequest extends FormRequest
+class TaskRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -21,8 +21,10 @@ class UpdateTaskRequest extends FormRequest
      */
     public function rules(): array
     {
+		//dd($this);
         return [
-            //
-        ];
+			'title' => 'required',
+			'status' => 'required|in:created,done,cancelled'
+		];
     }
 }
